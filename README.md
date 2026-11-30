@@ -29,7 +29,7 @@ In order to run a client, you execute rsh with the user name command line argume
 ./rsh user1
 ```
 
-You can then run a different client on a different terminal with username user2. Make sure your user names match the FIFOs you have created. If you have completed the implementation correctly, you should be able to send messages and see the messages arrive at the other user's rsh prompt. ** Note: You should not print the rsh prompt after printing an incoming message. The rsh prompt will be printed if the user hits enter. **
+You can then run a different client on a different terminal with username user2. Make sure your user names match the FIFOs you have created. **Note: The Gradescope Autograder creates these FIFOs before the test session. So, you should not have any code to create the FIFOs on the fly in your solution. Creation of these FIFOs are needed only for your own local testing.** If you have completed the implementation correctly, you should be able to send messages and see the messages arrive at the other user's rsh prompt. **Note: You should not print the rsh prompt after printing an incoming message. The rsh prompt will be printed if the user hits enter.**
 
 This project will have only one test case, which is publicly available in the "test" directory. You can inspect the inputs and the expected outputs for each of the 3 processes in a session with a server and two clients.
 
