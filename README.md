@@ -21,7 +21,7 @@ mkfifo user1
 mkfifo user2
 ```
 
-These are the server and the client FIFOs. You can then run the server by typing "./server &" to run it in the background. Don't forget to kill the process after your finished with your testing. You can also run it in the foreground and run the client processes on different terminals.
+These are the server and the client FIFOs. You can then run the server by typing "./server &" to run it in the background. Don't forget to kill the process after you are finished with your testing. You can also run it in the foreground and run the client processes on different terminals.
 
 In order to run a client, you execute rsh with the user name command line argument like below:
 
