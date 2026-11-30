@@ -1,4 +1,4 @@
-# Project4: Inter Process Communication Using FIFOs
+# Project 4: Inter Process Communication Using FIFOs
 
 In this project, you are going to extend the restricted shell, rsh, by adding a new built-in command to send messages to other users. The 13th command, **sendmsg**, can be uses as in the following example:
 
