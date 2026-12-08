@@ -33,9 +33,9 @@ void sendmsg (char *user, char *target, char *msg) {
   int server = open("serverFIFO", O_WRONLY);
 
   struct message newMsg;
-  strcpy(newMsg.source, *user);
-  strcpy(newMsg.target, *target);
-  strcpy(newMsg.msg, *msg);
+  strcpy(newMsg.source, user);
+  strcpy(newMsg.target, target);
+  strcpy(newMsg.msg, msg);
   
   write(server, &newMsg, sizeof(struct message));
   close(server);
@@ -145,7 +145,7 @@ int main(int argc, char **argv) {
         } 
         strcat(msg, currWord);
       }
-      sendmsg(&uName, target, msg)
+      sendmsg(uName, target, msg);
 
       continue;
     }
