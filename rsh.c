@@ -139,7 +139,7 @@ int main(int argc, char **argv) {
         continue;
       }
       strcat(msg, " ");
-      printf("Username: %s\nTarget: %s\nMessage: '%s'", uName, target, msg);
+      printf("Username: '%s'\nTarget: '%s'\nMessage: '%s'", uName, target, msg);
       sendmsg(uName, target, msg);
 
       continue;
