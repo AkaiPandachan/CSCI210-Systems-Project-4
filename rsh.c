@@ -138,6 +138,7 @@ int main(int argc, char **argv) {
         printf("sendmsg: you have to enter a message\n");
         continue;
       }
+      //strcat(msg, " ");
       sendmsg(uName, target, msg);
 
       continue;
