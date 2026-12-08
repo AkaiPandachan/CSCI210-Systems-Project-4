@@ -21,7 +21,7 @@ struct message {
 };
 
 void terminate(int sig) {
-	printf("Exiting.... \n");
+	printf("Exiting....\n");
 	fflush(stdout);
 	exit(0);
 }
