@@ -85,7 +85,7 @@ int main(int argc, char **argv) {
     printf("Usage: ./rsh <username>\n");
     exit(1);
   }
-  signal(SIGINT,terminate);
+	signal(SIGINT,terminate);
 
   strcpy(uName,argv[1]);
 
