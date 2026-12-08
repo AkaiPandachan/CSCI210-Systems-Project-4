@@ -21,7 +21,7 @@ struct message {
 };
 
 void terminate(int sig) {
-	printf("Exiting....\n");
+    printf("Exiting....\n");
 	fflush(stdout);
 	exit(0);
 }
@@ -56,8 +56,8 @@ void* messageListener(void *arg) {
     while (1) {
         fd = open(uName, O_RDONLY);
         read(fd, &incomingMsg, sizeof(struct message)); 
-        //printf("Incoming message from %s: %s\n", incomingMsg.source, incomingMsg.msg);
-        printf("Incoming message from%s: %s\n",incomingMsg.source,incomingMsg.msg);
+        printf("Incoming message from %s: %s\n", incomingMsg.source, incomingMsg.msg);
+        //printf("Incoming message from%s: %s\n", incomingMsg.source, incomingMsg.msg);
         close(fd);
     }
 
