@@ -133,32 +133,12 @@ int main(int argc, char **argv) {
         printf("sendmsg: you have to specify target user\n");
         continue;
       }
-      char *msg = strtok(NULL, " ");
-      if (msg == NULL){
-        printf("sendMsg: you have to enter a message\n");
-        continue;
-      }
-      // Continue parsing rest of message
-      char *currWord;
-      while (1){
-        currWord = strtok(NULL, " ");
-        if (currWord == NULL){
-          break;
-        } else {
-          strcat(msg, " ");
-          strcat(msg, currWord);
-        }
-      }
-      /*
       char *msg = strtok(NULL, "\0");
       if (msg == NULL){
         printf("sendmsg: you have to enter a message\n");
         continue;
       }
-      //strcat(msg, " ");
-      //printf("Username: '%s'\nTarget: '%s'\nMessage: '%s'", uName, target, msg);
       sendmsg(uName, target, msg);
-       */
 
       continue;
     }
