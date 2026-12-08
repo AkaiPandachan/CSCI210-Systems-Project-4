@@ -27,7 +27,6 @@ void terminate(int sig) {
 }
 
 void sendmsg (char *user, char *target, char *msg) {
-	// TODO:
 	// Send a request to the server to send the message (msg) to the target user (target)
 	// by creating the message structure and writing it to server's FIFO
     int server = open("serverFIFO", O_WRONLY);
@@ -42,7 +41,6 @@ void sendmsg (char *user, char *target, char *msg) {
 }
 
 void* messageListener(void *arg) {
-	// TODO:
 	// Read user's own FIFO in an infinite loop for incoming messages
 	// The logic is similar to a server listening to requests
 	// print the incoming message to the standard output in the
@@ -55,11 +53,8 @@ void* messageListener(void *arg) {
     struct message incomingMsg;
 
     while (1) {
-        //fd = open(uName, O_RDONLY);
         read(fd, &incomingMsg, sizeof(struct message)); 
         printf("Incoming message from %s: %s\n", incomingMsg.source, incomingMsg.msg);
-        //printf("Incoming message from%s: %s\n", incomingMsg.source, incomingMsg.msg);
-        //close(fd);
     }
     close(fd);
     close(dummyfd);
@@ -93,7 +88,6 @@ int main(int argc, char **argv) {
 
     strcpy(uName,argv[1]);
 
-    // TODO:
     // create the message listener thread
     pthread_t tid;
     pthread_create(&tid, NULL, messageListener, NULL);
@@ -120,7 +114,7 @@ int main(int argc, char **argv) {
         }
 
         if (strcmp(cmd,"sendmsg")==0) {
-            // TODO: Create the target user and
+            // Create the target user and
             // the message string and call the sendmsg function
 
             // NOTE: The message itself can contain spaces
