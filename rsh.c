@@ -50,16 +50,19 @@ void* messageListener(void *arg) {
 	// Incoming message from [source]: [message]
 	// put an end of line at the end of the message
 
-    int fd;
+    int fd = open(uName, O_RDONLY);
+    int dummyfd = open(uName, O_WRONLY);
     struct message incomingMsg;
 
     while (1) {
-        fd = open(uName, O_RDONLY);
+        //fd = open(uName, O_RDONLY);
         read(fd, &incomingMsg, sizeof(struct message)); 
         printf("Incoming message from %s: %s\n", incomingMsg.source, incomingMsg.msg);
         //printf("Incoming message from%s: %s\n", incomingMsg.source, incomingMsg.msg);
-        close(fd);
+        //close(fd);
     }
+    close(fd);
+    close(dummyfd);
 
 	pthread_exit((void*)0);
 }
