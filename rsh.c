@@ -152,6 +152,10 @@ int main(int argc, char **argv) {
       }
        */
       char *msg = strtok(NULL, "\0");
+      if (msg == NULL){
+        printf("sendMsg: you have to enter a message\n");
+        continue;
+      }
       sendmsg(uName, target, msg);
 
       continue;
