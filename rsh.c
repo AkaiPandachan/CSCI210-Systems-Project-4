@@ -37,7 +37,7 @@ void sendmsg (char *user, char *target, char *msg) {
   strcpy(newMsg.target, *target);
   strcpy(newMsg.msg, *msg);
   
-  write(server, newMsg, sizeof(struct message));
+  write(server, &newMsg, sizeof(struct message));
   close(server);
 }
 
@@ -54,7 +54,7 @@ void* messageListener(void *arg) {
   struct message incomingMsg;
 
   while (1) {
-    read(fd, incomingMsg, sizeof(struct message));
+    read(fd, &incomingMsg, sizeof(struct message));
     printf("Incoming message from %s: %s/n", incomingMsg.source, incomingMsg.msg);
   }
 
@@ -90,7 +90,7 @@ int main(int argc, char **argv) {
   // TODO:
   // create the message listener thread
   pthread_t tid;
-  pthread_create(&tid, NULL, messageListener, NULL)
+  pthread_create(&tid, NULL, messageListener, NULL);
 
 
   while (1) {
