@@ -144,9 +144,10 @@ int main(int argc, char **argv) {
         currWord = strtok(NULL, " ");
         if (currWord == NULL){
           break;
-        } 
-        strcat(msg, " ");
-        strcat(msg, currWord);
+        } else {
+          strcat(msg, " ");
+          strcat(msg, currWord);
+        }
       }
       sendmsg(uName, target, msg);
 
